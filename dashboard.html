@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card portfolio | Taiwan 2005</title>
+<style>
+:root{--navy:#102c40;--ink:#173245;--muted:#50697a;--teal:#086e69;--light:#eff4f6;--line:#dce5e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--ink);font:15px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--navy);color:white}
+.wrap{width:min(1200px,94%);margin:auto}
+.top,.field,.panelhead,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{padding:22px 0}
+.brand{display:flex;align-items:center;gap:15px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,32px);letter-spacing:-.8px;line-height:1.2}
+h2{font-size:19px;letter-spacing:-.35px}
+.kicker{font-size:11px;color:#8ce3d3;letter-spacing:2px;font-weight:bold;margin-bottom:4px}
+.controls{font-size:14px;color:#c9dce8}
+button,select{font:inherit;cursor:pointer;border:1px solid #c6d3db;border-radius:7px;color:var(--ink);background:white;padding:8px 12px}
+button:focus-visible,select:focus-visible{outline:3px solid #c58425;outline-offset:3px}
+button:hover,select:hover{border-color:#539591}
+header button{background:#23475c;color:white;border-color:#567689;font-weight:bold}
+.field{margin:18px 0 14px;justify-content:flex-start}
+.field label{font-weight:bold}
+.field small{margin-left:auto;color:var(--muted)}
+.metrics,.panels{display:grid;gap:16px}
+.metrics{grid-template-columns:repeat(4,1fr)}
+.panels{grid-template-columns:1fr 1.25fr;margin:16px 0}
+.card{background:white;border-radius:14px;border:1px solid var(--line);padding:20px 22px;min-width:0}
+.metrics .card{padding:16px 20px}
+.metrics b{display:block;font-size:clamp(24px,2.4vw,32px);letter-spacing:-1px;margin:4px 0 0}
+.metrics span,.sub,footer,.caption{color:var(--muted);font-size:14px}
+.metrics .feature{background:#096962;border-color:#096962;color:white}
+.feature span{color:#dbfffa}
+.sub{margin:4px 0 16px}
+.panelhead{margin-bottom:5px}
+.switch{display:flex;background:#eaf0f3;border-radius:7px;padding:3px;gap:3px}
+.switch button{border:0;background:none;color:var(--muted);font-size:13px;padding:6px 10px}
+.switch button[aria-pressed=true]{background:white;color:var(--navy);font-weight:bold;box-shadow:0 1px 4px #19334521}
+table{width:100%;border-spacing:5px;table-layout:fixed;text-align:center;margin:0 -3px}
+th{font-weight:600;font-size:14px;color:var(--muted)}
+td{border-radius:8px;padding:10px 1px;height:67px;background:#f3f6f7}
+td b{font-size:19px;display:block}
+td span{font-size:12px;display:block}
+td .tiny{font-size:13px}
+.corner{font-size:12px}
+.caption{font-size:13px;margin-top:11px}
+.chart{height:216px;display:flex;gap:4%;border-bottom:1px solid var(--line);margin:15px 4px 0;background:repeating-linear-gradient(0deg,transparent,transparent 53px,#e6edef 53px,#e6edef 54px)}
+.col{display:flex;position:relative;flex:1;align-items:end;justify-content:center}
+.bar{width:78%;background:#a7cacb;border-radius:6px 6px 0 0;position:relative}
+.col:last-child .bar{background:var(--teal)}
+.bar b{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:14px}
+.month{position:absolute;top:calc(100% + 6px);color:var(--muted);font-size:14px}
+.flows{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin-top:42px;padding-top:12px}
+.flows b{display:block;font-size:19px}
+.flows div{font-size:13px;color:var(--muted)}
+.flows b{color:var(--navy)}
+.note{background:#dfefed;border-left:4px solid var(--teal);padding:16px 20px;border-radius:0 10px 10px 0}
+.note strong{color:#095e5c}
+footer{padding:17px 0 25px;font-size:13px}
+a{color:var(--teal)}
+@media(max-width:960px){.panels{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.field small{margin:0}.chart{height:180px}.card{padding:16px}}
+@media(max-width:560px){.brand svg{display:none}.controls{width:100%}.top{padding:16px 0}.field{gap:6px}.field select{width:100%}.card,.metrics .card{padding:12px}.panels,.metrics{gap:9px}.metrics span{font-size:13px}.metrics b{font-size:22px}td b{font-size:16px}th,.bar b,td span{font-size:11px}.flows{gap:6px}.flows div{font-size:11px}.flows b{font-size:16px}.chart{height:160px;background:none}.col .bar{width:69%}.note{padding:12px}.caption{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#84e0cd" stroke-width="2.5" aria-hidden="true"><rect x="3" y="8" width="42" height="32" rx="6"/><path d="M3 18H45M10 32H18M22 32H28"/></svg>
+<div><div class="kicker" id="kicker"></div><h1 id="title"></h1></div></div>
+<div class="controls"><span id="date"></span><button id="lang" type="button">AZ</button></div>
+</div></header>
+<main class="wrap">
+<div class="field"><label for="band" id="filter"></label><select id="band"></select><small id="filterNote"></small></div>
+<div id="metrics" class="metrics" aria-live="polite"></div>
+<div class="panels">
+<section class="card">
+<h2 id="chartTitle"></h2><p id="chartSub" class="sub"></p>
+<div class="chart" id="chart"></div>
+<div class="flows" id="flows"></div>
+</section>
+<section class="card">
+<div class="panelhead"><h2 id="matrixTitle"></h2><div class="switch"><button id="rates"></button><button id="moves"></button></div></div>
+<p class="sub" id="matrixSub"></p>
+<table aria-labelledby="matrixTitle" aria-describedby="matrixSub" id="matrix"></table>
+<p class="caption" id="legend"></p>
+</section>
+</div>
+<div class="note" id="note" aria-live="polite"></div>
+<footer><span id="foot"></span> <a href="https://doi.org/10.24432/C55S3H">I-Cheng Yeh · UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+<script>
+const data = {"transitions":[{"band":0,"aug_group":0,"sep_group":0,"clients":909,"defaults":184,"positive_bill_ntd":0},{"band":0,"aug_group":0,"sep_group":1,"clients":1688,"defaults":458,"positive_bill_ntd":0},{"band":0,"aug_group":2,"sep_group":1,"clients":1,"defaults":1,"positive_bill_ntd":0},{"band":1,"aug_group":0,"sep_group":0,"clients":12736,"defaults":1508,"positive_bill_ntd":296746634},{"band":1,"aug_group":0,"sep_group":1,"clients":134,"defaults":13,"positive_bill_ntd":1023856},{"band":1,"aug_group":0,"sep_group":2,"clients":348,"defaults":212,"positive_bill_ntd":8024646},{"band":1,"aug_group":1,"sep_group":1,"clients":16,"defaults":3,"positive_bill_ntd":232508},{"band":1,"aug_group":2,"sep_group":0,"clients":409,"defaults":151,"positive_bill_ntd":1860933},{"band":1,"aug_group":2,"sep_group":1,"clients":662,"defaults":273,"positive_bill_ntd":15475492},{"band":1,"aug_group":2,"sep_group":2,"clients":723,"defaults":543,"positive_bill_ntd":15624630},{"band":2,"aug_group":0,"sep_group":0,"clients":4645,"defaults":625,"positive_bill_ntd":433351061},{"band":2,"aug_group":0,"sep_group":1,"clients":9,"defaults":1,"positive_bill_ntd":1050270},{"band":2,"aug_group":0,"sep_group":2,"clients":297,"defaults":215,"positive_bill_ntd":19863051},{"band":2,"aug_group":1,"sep_group":1,"clients":6,"defaults":0,"positive_bill_ntd":607971},{"band":2,"aug_group":2,"sep_group":0,"clients":20,"defaults":11,"positive_bill_ntd":714206},{"band":2,"aug_group":2,"sep_group":1,"clients":583,"defaults":277,"positive_bill_ntd":33400768},{"band":2,"aug_group":2,"sep_group":2,"clients":764,"defaults":570,"positive_bill_ntd":52225179},{"band":3,"aug_group":0,"sep_group":0,"clients":4445,"defaults":720,"positive_bill_ntd":506428083},{"band":3,"aug_group":0,"sep_group":1,"clients":5,"defaults":0,"positive_bill_ntd":1413610},{"band":3,"aug_group":0,"sep_group":2,"clients":346,"defaults":224,"positive_bill_ntd":37495283},{"band":3,"aug_group":1,"sep_group":1,"clients":6,"defaults":2,"positive_bill_ntd":1015757},{"band":3,"aug_group":2,"sep_group":0,"clients":18,"defaults":8,"positive_bill_ntd":558448},{"band":3,"aug_group":2,"sep_group":1,"clients":578,"defaults":224,"positive_bill_ntd":46463516},{"band":3,"aug_group":2,"sep_group":2,"clients":652,"defaults":413,"positive_bill_ntd":63805355}],"monthly":[{"band":0,"month_no":4,"clients":2598,"two_plus":53,"entered":null,"exited":null,"code_one":0},{"band":0,"month_no":5,"clients":2598,"two_plus":55,"entered":32,"exited":30,"code_one":0},{"band":0,"month_no":6,"clients":2598,"two_plus":79,"entered":54,"exited":30,"code_one":0},{"band":0,"month_no":7,"clients":2598,"two_plus":96,"entered":57,"exited":40,"code_one":0},{"band":0,"month_no":8,"clients":2598,"two_plus":1,"entered":0,"exited":95,"code_one":0},{"band":0,"month_no":9,"clients":2598,"two_plus":0,"entered":0,"exited":1,"code_one":1689},{"band":1,"month_no":4,"clients":15028,"two_plus":1278,"entered":null,"exited":null,"code_one":0},{"band":1,"month_no":5,"clients":15028,"two_plus":1183,"entered":352,"exited":447,"code_one":0},{"band":1,"month_no":6,"clients":15028,"two_plus":1448,"entered":574,"exited":309,"code_one":1},{"band":1,"month_no":7,"clients":15028,"two_plus":1788,"entered":814,"exited":474,"code_one":3},{"band":1,"month_no":8,"clients":15028,"two_plus":1794,"entered":659,"exited":653,"code_one":16},{"band":1,"month_no":9,"clients":15028,"two_plus":1071,"entered":348,"exited":1071,"code_one":812},{"band":2,"month_no":4,"clients":6324,"two_plus":1226,"entered":null,"exited":null,"code_one":0},{"band":2,"month_no":5,"clients":6324,"two_plus":1215,"entered":299,"exited":310,"code_one":0},{"band":2,"month_no":6,"clients":6324,"two_plus":1315,"entered":343,"exited":243,"code_one":0},{"band":2,"month_no":7,"clients":6324,"two_plus":1409,"entered":386,"exited":292,"code_one":0},{"band":2,"month_no":8,"clients":6324,"two_plus":1367,"entered":307,"exited":349,"code_one":6},{"band":2,"month_no":9,"clients":6324,"two_plus":1061,"entered":297,"exited":603,"code_one":598},{"band":3,"month_no":4,"clients":6050,"two_plus":522,"entered":null,"exited":null,"code_one":0},{"band":3,"month_no":5,"clients":6050,"two_plus":515,"entered":179,"exited":186,"code_one":0},{"band":3,"month_no":6,"clients":6050,"two_plus":666,"entered":283,"exited":132,"code_one":1},{"band":3,"month_no":7,"clients":6050,"two_plus":916,"entered":366,"exited":116,"code_one":1},{"band":3,"month_no":8,"clients":6050,"two_plus":1248,"entered":513,"exited":181,"code_one":6},{"band":3,"month_no":9,"clients":6050,"two_plus":998,"entered":346,"exited":596,"code_one":589}]};
+const el = id => document.getElementById(id);
+let az = false, band = -1, rateMode = true;
+const t = (en, local) => az ? local : en;
+const num = (x,digits=0) => x.toLocaleString(t('en-US','de-DE'),{minimumFractionDigits:digits, maximumFractionDigits:digits}).replace(az?/\./g:/^$/g,' ');
+const pct = (a,b,d=1) => b ? num(100*a/b,d)+'%' : '—';
+const sum = (rows,key) => rows.reduce((s,r)=>s+r[key],0);
+const selected = rows => rows.filter(r=>band===-1||r.band===band);
+const set = (id,en,local) => el(id).textContent=t(en,local);
+
+function render(){
+  document.documentElement.lang=t('en','az');
+  set('title','Credit card delinquency','Kredit kartları üzrə gecikmələr');
+  set('kicker','PORTFOLIO REVIEW','PORTFELİN TƏHLİLİ');
+  set('date','Taiwan  /  Apr – Sep 2005','Tayvan  /  Aprel – Sentyabr 2005');
+  set('lang','AZ','EN');
+  set('filter','September bill / credit limit','Sentyabr üzrə hesab məbləği / kredit limiti');
+  set('filterNote','The selected clients stay fixed across all six months.','Altı ayın hamısında eyni müştəri qrupu izlənir.');
+  const bands=[t('All clients','Bütün müştərilər'),'≤ 0%','0% < x < 50%','50% ≤ x < 90%','≥ 90%'];
+  el('band').innerHTML=bands.map((s,i)=>'<option value="'+(i-1)+'">'+s+'</option>').join('');
+  el('band').value=band;
+  const rows=selected(data.transitions), hist=selected(data.monthly);
+  const total=sum(rows,'clients'), defaults=sum(rows,'defaults');
+  const cards=[
+    [t('Clients','Müştəri sayı'),num(total)],
+    [t('Next-month defaults','Defolt halları'),num(defaults)],
+    [t('Default rate','Defolt faizi'),pct(defaults,total,2)],
+    [t('Positive bills · NT$ million','Müsbət qalıq (mln NT$)'),num(sum(rows,'positive_bill_ntd')/1e6,2)]
+  ];
+  el('metrics').innerHTML=cards.map(([label,value],i)=>'<div class="card '+(i===2?'feature':'')+'"><span>'+label+'</span><b>'+value+'</b></div>').join('');
+  set('chartTitle','Delays of two months or more','İki ay və daha uzun gecikmələr');
+  set('chartSub','Share of clients with a payment code of 2 or higher.','Ödəniş kodu 2 və ya daha yüksək olan müştərilərin payı.');
+  const months=t(['Apr','May','Jun','Jul','Aug','Sep'],['Apr','May','İyn','İyl','Avq','Sen']);
+  const series=months.map((m,i)=>sum(hist.filter(r=>r.month_no===4+i),'two_plus'));
+  const cap=Math.max(.05,Math.ceil(Math.max(...series)/total*20)/20)*1.21;
+  el('chart').innerHTML=series.map((v,i)=>'<div class="col" title="'+num(v)+' / '+num(total)+'"><div class="bar" style="height:'+100*v/total/cap+'%"><b>'+pct(v,total)+'</b></div><span class="month">'+months[i]+'</span></div>').join('');
+  const sep=hist.filter(r=>r.month_no===9);
+  const flows=[[t('Entered in Sep','Sentyabrda daxil olan'),sum(sep,'entered')],[t('Exited in Sep','Sentyabrda çıxan'),sum(sep,'exited')],[t('Net change','Xalis dəyişmə'),series[5]-series[4]]];
+  el('flows').innerHTML=flows.map(([label,v])=>'<div>'+label+'<b>'+num(v)+'</b></div>').join('');
+  set('matrixTitle','Payment history','Ödəniş tarixçəsi');
+  set('rates','Default rate','Defolt faizi');
+  set('moves','Row share','Sətir üzrə pay');
+  el('rates').setAttribute('aria-pressed',rateMode);
+  el('moves').setAttribute('aria-pressed',!rateMode);
+  el('matrixSub').textContent=rateMode?t('Next-month defaults / clients in each cell.','Hər xanada növbəti ayın defolt sayı / müştəri sayı.'):t('September distribution within each August group.','Hər avqust qrupu üzrə sentyabr bölgüsü.');
+  const codes=['≤ 0','1','2+'];
+  let matrix='<thead><tr><th class="corner">'+t('Aug ↓ Sep →','Avq ↓ Sen →')+'</th>'+codes.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>';
+  const group=(a,s)=>rows.filter(r=>r.aug_group===a&&r.sep_group===s);
+  for(let a=0;a<3;a++){
+    const rowN=sum(rows.filter(r=>r.aug_group===a),'clients');
+    matrix+='<tr><th scope="row">'+codes[a]+'</th>';
+    for(let s=0;s<3;s++){
+      const cell=group(a,s), n=sum(cell,'clients'), d=sum(cell,'defaults');
+      const x=rateMode?d:n, y=rateMode?n:rowN;
+      if(!y){matrix+='<td>—</td>';continue;}
+      const thin=y<30;
+      const bg=thin?'#f2eee5':['#eef6f6','#d9efeb','#ade1d5','#64b8ac','#167972','#075551'][Math.min(5,Math.floor(x/y*6))];
+      const fg=thin?'#765a2e':(x/y>=4/6?'white':'#123449');
+      matrix+='<td style="background:'+bg+';color:'+fg+'"><b>'+pct(x,y)+(thin?'*':'')+'</b><span>'+num(x)+' / '+num(y)+'</span></td>';
+    }
+    matrix+='</tr>';
+  }
+  el('matrix').innerHTML=matrix+'</tbody>';
+  set('legend','Codes show months of delay. ≤ 0 groups −2, −1 and 0. An asterisk marks fewer than 30 observations. A dash means no denominator.','Kodlar gecikmə aylarını göstərir. ≤ 0 qrupuna −2, −1 və 0 daxildir. Ulduz 30-dan az müşahidəni, xətt isə məxrəcin sıfır olduğunu göstərir.');
+  const stable=group(0,0), prior=group(2,0);
+  const base=sum(stable,'clients'), after=sum(prior,'clients');
+  const p=pct(sum(prior,'defaults'),after), q=pct(sum(stable,'defaults'),base);
+  const observation=after>=30&&base>=30?
+    t('Among clients with a September code ≤ 0, the default rate was '+p+' for those with an August code of 2+ and '+q+' for those with an August code ≤ 0.',
+      'Sentyabr kodu ≤ 0 olan müştərilərdə növbəti ayın defolt faizi avqust kodu 2+ olduqda '+p+', avqust kodu ≤ 0 olduqda isə '+q+' olub.'):
+    t('Too few observations for the August 2+ to September ≤ 0 comparison in this band. Select all clients for the full result.',
+      'Bu qrupda avqustda 2+ kodundan sentyabrda ≤ 0 koduna keçənlərin sayı müqayisə üçün azdır. Ümumi nəticə üçün bütün müştəriləri seç.');
+  el('note').innerHTML='<strong>'+t('August history. ','Avqust tarixçəsi. ')+'</strong>'+observation;
+  set('foot','August has just 28 code-1 records versus 3,688 in September across the full sample. Check coding before interpreting changes. Source:','Tam seçmədə 1 kodu avqustda 28, sentyabrda 3 688 dəfə qeydə alınıb. Dəyişməni şərh etməzdən əvvəl kodları yoxlamaq lazımdır. Mənbə:');
+}
+el('lang').onclick=()=>{az=!az;render()};
+el('band').onchange=e=>{band=Number(e.target.value);render()};
+el('rates').onclick=()=>{rateMode=true;render()};
+el('moves').onclick=()=>{rateMode=false;render()};
+render();
+</script>
+</body>
+</html>
