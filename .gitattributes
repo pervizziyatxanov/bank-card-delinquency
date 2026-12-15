@@ -1,0 +1,6 @@
+# Count the SQLite analysis. The browser template is presentation code.
+*.sql linguist-language=SQL linguist-detectable
+dashboard.html linguist-generated
+web/template.html -linguist-detectable
+prepare.py -linguist-detectable
+tests/** -linguist-detectable

@@ -4,6 +4,8 @@
 
 Bank yalnız son ayın ödəniş statusuna baxanda hansı məlumatı gözdən qaçırır? Layihə bu sualı Tayvanda 30 000 kredit kartı müştərisinin 2005-ci ilin aprel–sentyabr aylarına aid məlumatları ilə araşdırır.
 
+[SQLite sorğuları](sql/02_views.sql) aylıq ödəniş statusundakı dəyişiklikləri hesablayır. [Python skripti](build.py) nəticələri yoxlayır və interaktiv hesabatı hazırlayır.
+
 ## Əsas nəticə
 
 Sentyabrda ödəniş kodu sıfır və ya mənfi olan 23 182 müştəri avqust tarixçəsinə görə iki qrupa ayrılır.

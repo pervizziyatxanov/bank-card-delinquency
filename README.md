@@ -1,12 +1,12 @@
 # Credit card delinquency in Taiwan
 
-[Azərbaycanca](README.az.md) · [Dashboard](dashboard.html) · [SQL](sql/03_analysis.sql) · [Source and definitions](data/README.md)
+[Azərbaycanca](README.az.md) · [Dashboard](dashboard.html) · [SQL reports](sql/03_analysis.sql) · [Source and definitions](data/README.md)
 
 **Observed data** · Taiwan · April–September 2005 · [UCI dataset](https://doi.org/10.24432/C55S3H)
 
 **What does a September statement miss?** Of 23,182 clients with a non-positive September payment code, 447 had a delay of at least two months in August. Their next-month default rate was **38.0%**, compared with **13.4%** for those with non-positive codes in both months.
 
-This case study follows the same 30,000 credit card clients from April to September 2005. The objective is to check how much information disappears when a portfolio report shows only the latest month.
+[SQLite queries](sql/02_views.sql) track changes in repayment status for 30,000 cardholders. [Python](build.py) reconciles monthly totals and builds the interactive dashboard.
 
 ![Dashboard showing six monthly delinquency rates and an August to September transition matrix](docs/dashboard.png)
 
