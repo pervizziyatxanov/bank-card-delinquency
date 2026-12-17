@@ -1,5 +1,7 @@
 # Credit card delinquency in Taiwan
 
+https://github.com/user-attachments/assets/0ef78f11-ae64-47ac-8bba-a46194291951
+
 [Azərbaycanca](README.az.md) · [Dashboard](dashboard.html) · [SQL reports](sql/03_analysis.sql) · [Source and definitions](data/README.md)
 
 **Observed data** · Taiwan · April–September 2005 · [UCI dataset](https://doi.org/10.24432/C55S3H)
